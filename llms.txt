@@ -1,0 +1,21 @@
+# Quantum Fluid Flux Readout
+
+> What does measuring an address cost when a phase reference is weak? The task is a signed cubic average from independent quantum states. Cell signs and one continuous parameter stay fixed across shots.
+
+## Read the result
+
+- [Overview](README.md) gives the fixed-error example and a short route to the measurement.
+- [Model and theorem](science/model.md) defines the source, the normalized instantaneous target, both precision regimes and the hard copy budget.
+- [Cell marking](science/marks.md) derives the one-copy protocol, variance with reused records, prefix circuit and classical costs.
+- [Filtered reference](science/token.md) proves the signed amplitude lemma by projecting an inserted vector onto symmetric tensors and accounts for failed filters.
+- [Converse](science/converse.md) treats arbitrary joint processing, invisible first visits, fidelity on repeated visits and saturation of the reference cost.
+
+## Study and reproduce
+
+- [Learning bridge](learning/BRIDGE.md) connects measurement, testing and symmetrization to small examples.
+- [Milestones](learning/MILESTONES.md) gives the ordered conceptual route.
+- [Related work](references/related-work.md) separates the imported physical construction and proof ingredients from the group-sensitive bounds.
+- [Bibliography](references/references.bib) gives the primary references and textbook.
+- [Verification](verification/README.md) explains the finite checks in [check.py](verification/check.py).
+
+Keep the distinction between coherence inside one address group and collective processing of several copies. The weak reference affects the encoding. The ideal velocity field and target stay fixed. The one-copy gate estimate applies to the stated binary circuit. It is not a gate estimate for the collective fine-precision receiver.
