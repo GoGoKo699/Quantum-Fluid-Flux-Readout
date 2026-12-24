@@ -29,8 +29,12 @@ def moments(events):
 
 def marks(psi, c):
     for i, row in enumerate(psi):
-        for p, eta in outcomes(*(row[1:3]*sqrt(len(psi))), c/2):
-            yield p/len(psi), i, eta
+        # CNOT(high,low) permutes 10 and 11. Then H acts on high.
+        permuted = row[[0, 1, 3, 2]].reshape(2, 2)
+        ports = np.array([[1., 1.], [1., -1.]]) @ permuted / sqrt(2)
+        yield ports[0, 1]**2, i, c/2
+        yield ports[1, 1]**2, i, -c/2
+        yield np.sum(ports[:, 0]**2), i, 0.
 
 
 def second(psi, i, r):
@@ -44,6 +48,23 @@ def second(psi, i, r):
     b = psi[np.arange(length) ^ i, 3]
     # Keep the two interferometer ports only at output address zero.
     return outcomes(a[0], b[0], (3+r*r)*sqrt(length)/(2*r))
+
+
+def check_fixed_batches():
+    # Isolate the covariance contribution by replacing each retained mark
+    # with its known group mean. Enumerate every assignment of the first batch.
+    for groups, m in product(range(1, 7), range(1, 6)):
+        means = [(-1)**j*(j+1)/groups for j in range(groups)]
+        q = 1-(1-1/groups)**m
+        gamma = (1-2/groups)**m-(1-1/groups)**(2*m) if groups > 1 else 0.
+        diagonal = sum(x*x for x in means)
+        predicted = (q*(1-q)*diagonal + gamma*(sum(means)**2-diagonal))/(groups*q)**2
+        moment = 0.
+        for record in product(range(groups), repeat=m):
+            estimate = sum(means[j] for j in set(record))/(groups*q)
+            moment += (estimate-sum(means)/groups)**2
+        check(moment/groups**m, predicted)
+    print("PASS  30 fixed-batch occupancy distributions with mixed signs")
 
 
 def check_gates():
@@ -194,6 +215,7 @@ def check_token():
 if __name__ == "__main__":
     check_gates()
     check_reuse()
+    check_fixed_batches()
     check_priors()
     check_characteristic()
     check_token()

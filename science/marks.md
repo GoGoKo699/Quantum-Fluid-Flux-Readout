@@ -44,7 +44,7 @@ On each of $`m`$ fresh copies read the group. Return zero for an unvisited group
 
 ## Variance with a shared classical record
 
-Let $`A_j`$ be the occupancy indicator, and define $`f_i=\alpha\beta X_iY_iZ_i`$. Given the records the conditional mean of one answer is
+Let $`A_j`$ be the occupancy indicator, and define $`f_i=\alpha\beta X_{i} Y_{i} Z_{i}`$. Given the records the conditional mean of one answer is
 
 ```math
 M=\sum_j p_j\,\frac{A_j\eta_j Z_{i_j}}{q_j}.

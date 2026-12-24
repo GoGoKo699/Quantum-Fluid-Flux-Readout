@@ -48,7 +48,7 @@ With Python 3 and NumPy, run
 OPENBLAS_NUM_THREADS=1 python3 -B verification/check.py
 ```
 
-The [verification guide](verification/README.md) explains the five checks and their limits. The calculations test measurement and testing identities. The copy theorem is analytical.
+The [verification guide](verification/README.md) explains the six checks and their limits. The calculations test measurement and testing identities. The copy theorem is analytical.
 
 ## Purpose and contact
 
