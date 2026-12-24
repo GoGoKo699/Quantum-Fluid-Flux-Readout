@@ -63,7 +63,7 @@ For $`r=N^{-1/4}`$ the last term equals the ideal square-root cost. The middle t
 ## How the terms arise
 
 1. The [marked cell measurement](marks.md) uses one copy at a time. It attains the coarse row and the entire fixed-error law. It also gives an explicit binary circuit.
-2. The [filtered reference](token.md) uses a collective measurement inside each group. It attains the fine row by spending one balanced reference per successful group. Necessity of collective processing there remains open.
+2. The [filtered reference](token.md) uses a collective measurement inside each group. It attains the fine row by spending one balanced reference per successful group. These bounds leave open whether collective processing is necessary there.
 3. The [converses](converse.md) separate uncertainty in the amplitude, repeated cells, repeated groups and the cost of resolving many nearly hidden signs. They allow any joint measurement on the full input.
 
 The theorem prices input copies. Only the stated circuit has a gate budget. See [prior results](../references/related-work.md) for the distinction between the ideal sample problem, the attenuated state and a computation that starts with classical fluid data.
